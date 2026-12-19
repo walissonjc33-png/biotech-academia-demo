@@ -1,8 +1,8 @@
 # BioTech Academia | Painel demonstrativo
 
-Site de apresentação com dados simulados. O painel não contém autenticação, não consulta contas reais e não armazena credenciais da Pacto.
+Painel demonstrativo BioTech com dados simulados. O acesso exige uma conta existente do Alpha Titan e verifica no Supabase o papel de proprietário, administrador global ou administrador ativo de academia. Não há cadastro público, dados reais de alunos nem conexão com a API da Pacto.
 
-O diretório `builder/` contém somente o painel público, seu ponto de entrada e a logo BioTech. O projeto Alpha Titan, backend, arquivos de configuração e dados reais não fazem parte deste repositório.
+O diretório `builder/` contém o painel, a tela de autenticação Supabase e a logo BioTech. O painel continua usando dados fictícios; credenciais nunca são armazenadas no repositório. A chave `publishable` do Supabase é configuração pública de cliente, enquanto chaves `secret`/`service_role` nunca devem ser usadas no navegador.
 
 ## Publicação
 

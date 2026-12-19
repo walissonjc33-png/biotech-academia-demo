@@ -1,8 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'academy_demo_dashboard.dart';
+import 'academy_demo_auth_gate.dart';
 
-void main() => runApp(const BioTechAcademiaDemoApp());
+const _supabaseUrl = String.fromEnvironment(
+  'ALPHA_SUPABASE_URL',
+  defaultValue: 'https://togrehxbcjixcxbhijbc.supabase.co',
+);
+const _supabasePublishableKey = String.fromEnvironment(
+  'ALPHA_SUPABASE_PUBLISHABLE_KEY',
+  defaultValue: 'sb_publishable_ryQKNuFeZOGq0c4Mp4nXvg_2pu6ntkR',
+);
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: _supabaseUrl,
+    publishableKey: _supabasePublishableKey,
+  );
+  runApp(const BioTechAcademiaDemoApp());
+}
 
 class BioTechAcademiaDemoApp extends StatelessWidget {
   const BioTechAcademiaDemoApp({super.key});
@@ -21,6 +38,6 @@ class BioTechAcademiaDemoApp extends StatelessWidget {
       useMaterial3: true,
       fontFamily: 'Roboto',
     ),
-    home: const AcademyDemoDashboard(),
+    home: const AcademyDemoAuthGate(),
   );
 }

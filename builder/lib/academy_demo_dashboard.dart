@@ -6,7 +6,9 @@ const _surface = Color(0xFF17181D);
 const _muted = Color(0xFF9A9BA4);
 
 class AcademyDemoDashboard extends StatefulWidget {
-  const AcademyDemoDashboard({super.key});
+  const AcademyDemoDashboard({super.key, required this.onSignOut});
+
+  final VoidCallback onSignOut;
 
   @override
   State<AcademyDemoDashboard> createState() => _AcademyDemoDashboardState();
@@ -185,6 +187,12 @@ class _AcademyDemoDashboardState extends State<AcademyDemoDashboard> {
               child: Icon(Icons.person_outline, color: Colors.white70),
             ),
           ],
+          const SizedBox(width: 8),
+          IconButton(
+            tooltip: 'Sair do painel',
+            onPressed: widget.onSignOut,
+            icon: const Icon(Icons.logout, color: _muted),
+          ),
         ],
       ),
     ),
