@@ -1,0 +1,39 @@
+name: Deploy BioTech Academia demo to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.2
+          channel: stable
+          cache: true
+      - run: flutter pub get
+        working-directory: builder
+      - name: Build static BioTech demo
+        run: |
+          flutter build web --release -t lib/academy_demo_main.dart --base-href /biotech-academia-demo/
+          cp build/web/index.html build/web/404.html
+          touch build/web/.nojekyll
+        working-directory: builder
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: builder/build/web
+      - id: deployment
+        uses: actions/deploy-pages@v4
